@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarStore Kenya | Premium Used & New Cars</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e81f2a;
+    --dark: #1a1a2e;
+    --navy: #16213e;
+    --gold: #f5a623;
+    --light: #f8f9fa;
+    --gray: #6c757d;
+    --border: #e0e0e0;
+    --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: #f5f5f5;
+    color: #333;
+  }
+
+  .navbar {
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .logo span { color: var(--red); }
+
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+  .btn-search-nav {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .btn-order {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 2px;
+    overflow-x: auto;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+  .nav-links a.active { background: var(--red); color: #fff; border-bottom-color: var(--red); }
+
+  .carsoko-btn {
+    background: transparent;
+    color: var(--red) !important;
+    border: 2px solid var(--red);
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--navy) 100%);
+    color: #fff;
+    padding: 50px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="40" fill="rgba(255,255,255,0.02)"/><circle cx="80" cy="80" r="60" fill="rgba(255,255,255,0.02)"/></svg>');
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--gold); }
+
+  .hero p { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 30px; }
+
+  .search-box {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-box select, .search-box input {
+    flex: 1;
+    min-width: 160px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    color: #555;
+    background: #fff;
+    outline: none;
+  }
+  .search-box select:focus, .search-box input:focus { border-color: var(--red); }
+
+  .btn-search-main {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 11px 28px;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .section { padding: 40px 24px; }
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+  .section-title span { color: var(--red); }
+  .section-line {
+    width: 50px; height: 3px; background: var(--red); margin-bottom: 24px;
+  }
+
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 12px;
+    max-width: 1200px;
+  }
+
+  .brand-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+    box-shadow: var(--card-shadow);
+  }
+  .brand-card:hover {
+    border-color: var(--red);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(232,31,42,0.15);
+  }
+  .brand-logo {
+    width: 48px; height: 48px;
+    background: var(--light);
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .main-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+    padding: 24px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 900px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+  }
+
+  .tabs {
+    display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 24px;
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #555;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+
+  .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .car-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.13);
+  }
+
+  .car-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 170px;
+    background: #eee;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .car-image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .car-image-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+    color: #aaa;
+    font-size: 13px;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .car-image-placeholder:hover { background: linear-gradient(135deg, #e8e8e8, #d5d5d5); }
+  .car-image-placeholder svg { opacity: 0.4; }
+
+  .upload-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none; align-items: center; justify-content: center;
+    color: #fff; font-size: 13px; font-weight: 600;
+    flex-direction: column; gap: 6px;
+  }
+  .car-image-wrap:hover .upload-overlay { display: flex; }
+  .upload-overlay svg { opacity: 0.9; }
+
+  .car-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .car-badge.used { background: var(--navy); }
+
+  .car-body { padding: 14px 16px 16px; }
+
+  .car-name-wrap { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .car-name-input {
+    flex: 1;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    border: none;
+    outline: none;
+    background: transparent;
+    border-bottom: 1px dashed transparent;
+    transition: border-color 0.2s;
+    padding: 2px 0;
+  }
+  .car-name-input:focus { border-bottom-color: var(--red); }
+  .car-name-input::placeholder { color: #bbb; }
+
+  .car-year-input {
+    width: 52px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 11px;
+    color: #888;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 4px;
+    text-align: center;
+    outline: none;
+  }
+  .car-year-input:focus { border-color: var(--red); }
+
+  .car-price-wrap {
+    display: flex; align-items: center; gap: 4px;
+    background: #fff8f8;
+    border: 1px solid #ffe0e0;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-top: 10px;
+  }
+  .price-currency {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--red);
+  }
+  .car-price-input {
+    flex: 1;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+  }
+  .car-price-input::placeholder { color: #ccc; font-size: 13px; }
+
+  .car-meta {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .car-meta-tag {
+    font-size: 11px;
+    color: #666;
+    background: #f5f5f5;
+    padding: 3px 8px;
+    border-radius: 3px;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .add-car-btn {
+    width: 100%;
+    border: 2px dashed var(--border);
+    background: transparent;
+    border-radius: 12px;
+    padding: 40px;
+    cursor: pointer;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px;
+    color: #aaa;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .add-car-btn:hover {
+    border-color: var(--red);
+    color: var(--red);
+    background: #fff5f5;
+  }
+
+  .sidebar-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 20px;
+  }
+
+  .sidebar-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .sidebar-title span { color: var(--red); }
+
+  .sidebar-line { width: 35px; height: 2px; background: var(--red); margin-bottom: 16px; }
+
+  .sidebar-brands {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .sb-brand {
+    text-align: center;
+    cursor: pointer;
+    padding: 8px 4px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    border: 1px solid var(--border);
+  }
+  .sb-brand:hover { background: #fff0f0; border-color: var(--red); }
+  .sb-brand-logo {
+    width: 36px; height: 36px;
+    background: #f5f5f5;
+    border-radius: 50%;
+    margin: 0 auto 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .sb-brand-name {
+    font-size: 9px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    color: #555;
+  }
+
+  .whatsapp-float {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: #25d366;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+    z-index: 999;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .whatsapp-float:hover { transform: scale(1.05); }
+
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    margin-top: 40px;
+  }
+  footer strong { color: var(--gold); }
+
+  .file-input { display: none; }
+
+  .toast {
+    position: fixed; top: 80px; right: 24px;
+    background: var(--dark); color: #fff;
+    padding: 12px 20px; border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 600;
+    z-index: 3000;
+    transform: translateX(120%);
+    transition: transform 0.3s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toast.show { transform: translateX(0); }
+  .toast.success { background: #1a7f45; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-top">
+    <a href="#" class="logo"><span>Car</span>Store <small style="font-size:12px;color:#888;font-weight:400;">®</small></a>
+    <div class="nav-actions">
+      <button class="btn-search-nav">🔍 SEARCH</button>
+      <button class="btn-order">Order a Car</button>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active">Home</a>
+    <a href="#" onclick="filterCars('new')">New Cars</a>
+    <a href="#" onclick="filterCars('used')">Used Cars</a>
+    <a href="#">Get Financed</a>
+    <a href="#">Request Import</a>
+    <a href="#">Blog</a>
+    <a href="#">About Us</a>
+    <a href="#" class="carsoko-btn">Carsoko</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Find Your Perfect <span>Car in Kenya</span></h1>
+  <p>Browse new & used cars — quality verified, prices negotiable</p>
+  <div class="search-box">
+    <select id="makeFilter">
+      <option value="">Select a Make</option>
+      <option>Toyota</option><option>Nissan</option><option>Mazda</option>
+      <option>Mercedes Benz</option><option>BMW</option><option>Subaru</option>
+      <option>Volkswagen</option><option>Land Rover</option><option>Porsche</option>
+      <option>Mitsubishi</option><option>Audi</option><option>Ford</option>
+      <option>Jeep</option><option>Lexus</option><option>Volvo</option>
+    </select>
+    <select id="modelFilter">
+      <option value="">Select a Model</option>
+    </select>
+    <input type="number" id="maxPrice" placeholder="Max Price (KES)" min="0">
+    <button class="btn-search-main" onclick="searchCars()">🔍 SEARCH</button>
+  </div>
+</div>
+
+<div class="section" style="background:#fff; padding:32px 24px;">
+  <div style="max-width:1300px;margin:0 auto;">
+    <h2 class="section-title">Search by <span>Brand</span></h2>
+    <div class="section-line"></div>
+    <div class="brands-grid">
+      <div class="brand-card" onclick="filterCars('all','Toyota')"><div class="brand-logo">🚗</div><div class="brand-name">Toyota</div></div>
+      <div class="brand-card" onclick="filterCars('all','Land Rover')"><div class="brand-logo">🚙</div><div class="brand-name">Land Rover</div></div>
+      <d
